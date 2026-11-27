@@ -1,6 +1,5 @@
 import type { HTMLAttributes } from 'react';
-import { clsx } from 'clsx';
-import { twMerge } from 'tailwind-merge';
+import { cn } from '@/lib/utils';
 
 export interface ContainerProps extends HTMLAttributes<HTMLDivElement> {
   size?: 'default' | 'narrow' | 'wide';
@@ -15,7 +14,7 @@ export function Container({ className, size = 'default', children, ...props }: C
 
   return (
     <div
-      className={twMerge(clsx('mx-auto px-4 sm:px-6 lg:px-8 w-full', sizes[size], className))}
+      className={cn('mx-auto px-4 sm:px-6 lg:px-8 w-full', sizes[size], className)}
       {...props}
     >
       {children}

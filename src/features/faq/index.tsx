@@ -7,11 +7,11 @@ import { FaqItem } from './_components/faq-item';
 const faqsData = [
   {
     q: 'Do I need to buy a specialized barcode printer or scanner?',
-    a: 'No. Pathiq is built to work out-of-the-box with standard 50×25mm thermal sticker rolls and standard domestic barcode printers (such as TVS LP 46 Neo, TSC TE 244, Zebra, or generic ESC/POS units). Any USB or Bluetooth handheld scanner works plug-and-play without special drivers.',
+    a: 'No. Pathiq prints Code-128 stickers sized for standard 50×25mm thermal rolls directly from your browser (works with TVS LP 46 Neo, TSC, or Zebra printer drivers). Any USB barcode scanner that acts as a keyboard can filter accessions on desktop, while automated bench routing is planned for Phase 3.',
   },
   {
     q: 'Our letterhead is pre-printed at a local offset press. Will test tables overlap our header?',
-    a: 'Not at all. Inside Settings > Branding, Pathiq includes a visual millimeter margin ruler. Simply measure the height of your pre-printed header with a physical ruler (e.g. 45mm), enter it, and the system automatically leaves that exact area blank on printouts.',
+    a: 'Not at all. Inside Settings, Pathiq lets you set top (10–80mm) and bottom millimeter margins for pre-printed stationery so in-lab browser prints clear your local press header and footer cleanly.',
   },
   {
     q: 'I am a DMLT/BMLT technician running my own lab. Does Pathiq force an MBBS "Dr." prefix?',
@@ -23,7 +23,7 @@ const faqsData = [
   },
   {
     q: 'How does the AI Clinical Assistant and Bilingual Explainer work? Is it legally compliant?',
-    a: 'Pathiq includes an integrated AI assistant powered by clinical guardrails strictly aligned with the National Medical Commission (NMC) Act 2019 and NABL ISO 15189 standards. For pathologists, it analyzes out-of-range parameters to draft provisional differential impressions, cutting typing time by 70% while keeping final sign-off strictly under doctor control. For patients, it generates an easy-to-understand Bilingual Smart Health Summary (Hindi & English) on their WhatsApp report link, explaining results in reassuring layperson terms and explicitly directing them to their treating physician.',
+    a: 'Pathiq includes an integrated AI assistant powered by clinical guardrails aligned with Indian medical standards. For pathologists, it analyzes out-of-range parameters to draft provisional differential impressions while keeping final edit and sign-off authority strictly under clinician control. For patients, it generates an easy-to-understand Bilingual Smart Summary (Hindi & English) on their WhatsApp report link, explicitly directing them to consult their treating physician.',
   },
   {
     q: 'What happens when my 14-day free trial ends?',
@@ -35,7 +35,7 @@ const faqsData = [
   },
   {
     q: 'Can our lab get manual onboarding or custom setup from your team?',
-    a: 'Yes. If you run a high-volume diagnostic center (>200 samples/day) or multi-branch network, our central administration team can directly provision your account, migrate your test panels and biological reference ranges, and activate your subscription directly via official UTR/bank transfer.',
+    a: 'Yes. If you run a higher-volume diagnostic center, our administration team can help provision your account, migrate your test panels and biological reference ranges, and activate your subscription directly via official UTR/bank transfer.',
   },
 ];
 
@@ -43,16 +43,16 @@ export function FaqSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="py-20 bg-white border-b border-slate-200">
+    <section id="faq" className="py-20 bg-[#F4F5F2] text-[#0F172A] border-b border-[#E1E4DD]">
       <Container size="narrow">
         <div className="text-center mb-14 space-y-3">
-          <span className="text-xs sm:text-sm font-mono uppercase tracking-widest text-teal-700 font-bold">
+          <span className="inline-flex items-center px-3.5 py-1 rounded-full text-xs font-mono uppercase tracking-[0.18em] bg-white text-[#0D9488] border border-[#E1E4DD] font-semibold">
             Frequently Asked Questions
           </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
+          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0F172A] tracking-tight leading-tight">
             Everything You Need to Know
           </h2>
-          <p className="text-base sm:text-lg text-slate-600 max-w-xl mx-auto leading-relaxed">
+          <p className="text-base sm:text-lg text-[#475569] max-w-xl mx-auto leading-relaxed">
             Common questions from Indian laboratory owners adopting Pathiq.
           </p>
         </div>

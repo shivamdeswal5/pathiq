@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 export default function PricingPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-white text-slate-900">
+    <div className="min-h-screen flex flex-col bg-[#F4F5F2] text-[#0F172A]">
       <Navbar />
       <main className="flex-1">
         <PricingSection />

@@ -18,7 +18,7 @@ export function LetterheadPreview() {
           Pre-Printed Letterhead Alignment Engine
         </h3>
         <p className="text-xs text-slate-600 leading-relaxed">
-          Standalone labs spend ₹15,000–₹30,000 printing stationery at local offset presses. Generic hospital software prints duplicate headers or overlaps artwork. Pathiq lets you dial in the top margin with 0.1mm precision.
+          Standalone labs invest upfront printing stationery at local offset presses. Generic hospital software prints duplicate headers or overlaps artwork. Pathiq lets you dial in millimeter top and bottom margins for in-lab printing.
         </p>
 
         {/* Interactive Slider Controller */}

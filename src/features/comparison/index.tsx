@@ -1,106 +1,109 @@
 'use client';
 
-import { Check, X, Minus, Sparkles } from 'lucide-react';
+import { Check, Minus, Sparkles, X } from 'lucide-react';
 import { Container } from '@/components/ui/container';
 
-const comparisonRows = [
+const COMPARISON_ROWS = [
   {
     feature: 'Thermal Barcode Stickers (50×25mm)',
     paper: 'Manual tape & marker pen (mix-up risk)',
     hospitalEhr: 'Complex printer drivers required',
-    pathiq: 'Native Code-128 2-up thermal support',
+    pathiq: 'Built-in Code-128 browser sticker print',
   },
   {
     feature: 'Local Offset Letterhead Printing',
-    paper: 'N/A (Handwritten/Typewritten)',
+    paper: 'Handwritten / manual Word adjustment',
     hospitalEhr: 'Fixed templates; text overlaps artwork',
-    pathiq: '0.1mm visual ruler margin calibration',
+    pathiq: 'Millimeter margin calibration for in-lab print',
   },
   {
-    feature: 'Doctor Prefix Flexibility',
-    paper: 'Unregulated',
-    hospitalEhr: 'Forces "Dr." prefix (Illegal for DMLT)',
-    pathiq: 'NMC/NABL compliant; customizable prefixes',
+    feature: 'Staff Title Flexibility',
+    paper: 'Unstandardized',
+    hospitalEhr: 'Often forces "Dr." prefix',
+    pathiq: 'Customizable owner, technician & MD titles',
   },
   {
-    feature: 'WhatsApp PDF Report Dispatch',
+    feature: 'WhatsApp Report Dispatch',
     paper: 'Manual photo of paper report',
-    hospitalEhr: 'Expensive SMS gateways only',
-    pathiq: '1-Click verified PDF via WhatsApp',
+    hospitalEhr: 'Paid SMS gateway add-ons',
+    pathiq: '1-Click WhatsApp report link + QR portal',
   },
   {
-    feature: 'Referral Doctor Commission Ledger',
-    paper: 'Pocket diary (constant discrepancies)',
-    hospitalEhr: 'Requires enterprise accounting add-on',
-    pathiq: 'Built-in monthly settlement statement',
+    feature: 'Referring Doctor Ledger',
+    paper: 'Pocket diary (manual tallying)',
+    hospitalEhr: 'Separate enterprise accounting add-on',
+    pathiq: 'Built-in referral ledger with manual settlement',
   },
   {
-    feature: 'Setup & Onboarding Time',
+    feature: 'Onboarding & Setup',
     paper: 'N/A',
     hospitalEhr: '2–4 weeks with on-site IT team',
-    pathiq: 'Under 10 minutes (Browser-based)',
+    pathiq: 'Self-serve onboarding in under 1 day',
   },
   {
-    feature: 'Monthly Operational Cost',
-    paper: 'Hidden costs from errors & lost samples',
-    hospitalEhr: '₹5,000 – ₹15,000 / month',
-    pathiq: 'Starts at ₹499 / month',
+    feature: 'Published Pricing',
+    paper: 'Hidden cost of errors & time',
+    hospitalEhr: 'Quote-only annual AMC contracts',
+    pathiq: 'Flat published pricing from ₹499 / month',
   },
-];
+] as const;
 
 export function Comparison() {
   return (
-    <section id="comparison" className="py-20 bg-white border-b border-slate-200">
+    <section
+      id="comparison"
+      className="py-20 bg-[#F4F5F2] text-[#0F172A] border-b border-[#E1E4DD]"
+    >
       <Container>
         <div className="text-center max-w-3xl mx-auto mb-14 space-y-3">
-          <span className="text-xs sm:text-sm font-mono uppercase tracking-widest text-teal-700 font-bold">
-            The Clear Choice
+          <span className="inline-flex items-center px-3.5 py-1 rounded-full text-xs font-mono uppercase tracking-[0.18em] bg-white text-[#0D9488] border border-[#E1E4DD] font-semibold">
+            Built for Standalone Labs
           </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
-            Built from Scratch for Independent Labs. <br className="hidden sm:inline" />
-            <span className="text-teal-700">Not a Downsized Hospital System.</span>
+          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0F172A] tracking-tight leading-tight">
+            Designed From Scratch for Independent Labs.{' '}
+            <span className="text-[#0D9488] block sm:inline">
+              Not a Downsized Hospital System.
+            </span>
           </h2>
-          <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto">
-            Compare Pathiq to running your lab on physical paper registers or expensive hospital EHRs.
+          <p className="text-base sm:text-lg text-[#475569] leading-relaxed max-w-2xl mx-auto">
+            Compare Pathiq LabOS against paper registers and legacy enterprise hospital software.
           </p>
         </div>
 
-        <div className="overflow-x-auto border border-slate-200 rounded-2xl shadow-xs bg-white">
+        <div className="overflow-x-auto border border-[#D8DCD3] rounded-2xl shadow-xs bg-white">
           <table className="w-full text-left border-collapse min-w-[650px] text-sm">
             <thead>
-              <tr className="bg-slate-50 border-b border-slate-200 font-bold text-slate-700">
+              <tr className="bg-[#F9FAF8] border-b border-[#E1E4DD] font-bold text-[#334155]">
                 <th className="py-4 px-5 w-1/4 text-sm">Capability</th>
                 <th className="py-4 px-5 w-1/4 text-sm">Paper Registers</th>
-                <th className="py-4 px-5 w-1/4 text-sm">Hospital EHR Tools</th>
-                <th className="py-4 px-5 w-1/4 bg-teal-50/80 text-teal-900 border-x border-teal-200 font-extrabold text-sm">
+                <th className="py-4 px-5 w-1/4 text-sm">Legacy Hospital LIS</th>
+                <th className="py-4 px-5 w-1/4 bg-[#101D2D] text-[#F4F5F2] font-extrabold text-sm">
                   <div className="flex items-center gap-1.5">
-                    <Sparkles className="w-4 h-4 text-teal-700" />
+                    <Sparkles className="w-4 h-4 text-[#17C9B0]" />
                     <span>Pathiq LabOS</span>
                   </div>
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 text-sm">
-              {comparisonRows.map((row, index) => (
-                <tr key={index} className="hover:bg-slate-50/60 transition-colors">
-                  <td className="py-4 px-5 font-semibold text-slate-900">
-                    {row.feature}
-                  </td>
-                  <td className="py-4 px-5 text-slate-500">
+            <tbody className="divide-y divide-[#E1E4DD] text-sm">
+              {COMPARISON_ROWS.map((row) => (
+                <tr key={row.feature} className="hover:bg-[#F9FAF8] transition-colors">
+                  <td className="py-4 px-5 font-semibold text-[#0F172A]">{row.feature}</td>
+                  <td className="py-4 px-5 text-[#475569]">
                     <div className="flex items-start gap-2">
-                      <X className="w-4.5 h-4.5 text-rose-500 shrink-0 mt-0.5" />
+                      <X className="w-4.5 h-4.5 text-rose-600 shrink-0 mt-0.5" />
                       <span>{row.paper}</span>
                     </div>
                   </td>
-                  <td className="py-4 px-5 text-slate-500">
+                  <td className="py-4 px-5 text-[#475569]">
                     <div className="flex items-start gap-2">
-                      <Minus className="w-4.5 h-4.5 text-amber-500 shrink-0 mt-0.5" />
+                      <Minus className="w-4.5 h-4.5 text-amber-600 shrink-0 mt-0.5" />
                       <span>{row.hospitalEhr}</span>
                     </div>
                   </td>
-                  <td className="py-4 px-5 font-semibold text-teal-950 bg-teal-50/40 border-x border-teal-100">
+                  <td className="py-4 px-5 font-semibold text-[#F4F5F2] bg-[#101D2D]/95 border-t border-[#20344D]">
                     <div className="flex items-start gap-2">
-                      <Check className="w-4.5 h-4.5 text-teal-700 shrink-0 mt-0.5 font-bold" />
+                      <Check className="w-4.5 h-4.5 text-[#17C9B0] shrink-0 mt-0.5" />
                       <span>{row.pathiq}</span>
                     </div>
                   </td>

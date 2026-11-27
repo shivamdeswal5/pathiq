@@ -1,21 +1,43 @@
 import type { ReactNode } from 'react';
 import type { Metadata, Viewport } from 'next';
+import { IBM_Plex_Mono, Inter, Manrope } from 'next/font/google';
 import './globals.css';
+import { SmoothScrollProvider } from '@/components/providers/smooth-scroll-provider';
 import { config } from '@/lib/config';
+import { PRICING_PLANS } from '@/lib/pricing';
+
+const manrope = Manrope({
+  subsets: ['latin'],
+  variable: '--font-manrope',
+  display: 'swap',
+});
+
+const inter = Inter({
+  subsets: ['latin'],
+  variable: '--font-inter',
+  display: 'swap',
+});
+
+const ibmPlexMono = IBM_Plex_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-ibm-plex-mono',
+  display: 'swap',
+});
 
 const SITE_URL = config.siteUrl;
 
 export const viewport: Viewport = {
-  themeColor: '#ffffff',
+  themeColor: '#101D2D',
   width: 'device-width',
   initialScale: 1,
 };
 
 export const metadata: Metadata = {
   metadataBase: SITE_URL ? new URL(SITE_URL) : undefined,
-  title: "Pathiq — Operating System for India's Standalone Pathology Labs",
+  title: 'Pathiq LabOS — Your Lab Deserves Better Than Paper',
   description:
-    "Say goodbye to paper registers and manual WhatsApp typing. Automated 50×25mm thermal barcode stickers, zero-drift offset letterhead alignment, 1-click WhatsApp PDF delivery, and doctor referral ledgers.",
+    'A clinical laboratory operating system built for independent diagnostic labs. Sample registration, 50×25mm thermal barcodes, calibrated letterhead reporting, referral tracking, outsourced test workflows, and diagnostic P&L.',
   keywords: [
     'pathology lab software',
     'diagnostic lab management system',
@@ -23,9 +45,8 @@ export const metadata: Metadata = {
     'thermal barcode printer 50x25mm',
     'letterhead alignment software',
     'whatsapp lab report delivery',
-    'DMLT lab management software',
+    'outsourced reference lab tracking',
     'pathology billing software India',
-    'NABL ISO 15189 lab software',
   ],
   authors: [{ name: 'Pathiq Health Technologies' }],
   creator: 'Pathiq',
@@ -39,9 +60,9 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_IN',
     url: SITE_URL,
-    title: "Pathiq — Operating System for India's Standalone Pathology Labs",
+    title: 'Pathiq LabOS — Operating System for Independent Diagnostic Labs',
     description:
-      'Run your diagnostic lab with zero paper & absolute precision. 50×25mm thermal barcodes, pre-printed letterhead engine, and 1-click WhatsApp delivery.',
+      'Replace handwritten registers with 50×25mm barcodes, letterhead-calibrated reporting, outsourced test merging, and transparent lab economics.',
     siteName: 'Pathiq',
     images: [
       {
@@ -54,9 +75,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: "Pathiq — Operating System for India's Standalone Pathology Labs",
+    title: 'Pathiq LabOS — Operating System for Independent Diagnostic Labs',
     description:
-      'Eliminate mislabeled samples and manual registers. Automated thermal barcodes, letterheads, and WhatsApp reports.',
+      'Digital sample intake, letterhead-aligned reports, outsourced test tracking, and lab profitability in one cohesive system.',
     images: ['/og-image.png'],
   },
   alternates: {
@@ -76,26 +97,21 @@ const structuredData = {
   offers: {
     '@type': 'AggregateOffer',
     priceCurrency: 'INR',
-    lowPrice: '499',
-    highPrice: '1999',
-    offerCount: '3',
-  },
-  aggregateRating: {
-    '@type': 'AggregateRating',
-    ratingValue: '4.9',
-    ratingCount: '128',
+    lowPrice: String(PRICING_PLANS[0].monthlyPrice),
+    highPrice: String(PRICING_PLANS[PRICING_PLANS.length - 1].monthlyPrice),
+    offerCount: String(PRICING_PLANS.length),
   },
   description:
-    'Dedicated diagnostic laboratory operating system built for India standalone pathology centers doing 10-50 samples per day.',
+    'Laboratory operations platform built for independent diagnostic centers moving from paper registers to digital workflows.',
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: ReactNode;
-}) {
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${manrope.variable} ${inter.variable} ${ibmPlexMono.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         <script
           type="application/ld+json"
@@ -104,9 +120,9 @@ export default function RootLayout({
       </head>
       <body
         suppressHydrationWarning
-        className="min-h-screen bg-white text-slate-900 antialiased selection:bg-teal-600 selection:text-white"
+        className="min-h-screen bg-[#101D2D] text-[#F4F5F2] font-sans antialiased selection:bg-[#17C9B0] selection:text-[#101D2D]"
       >
-        {children}
+        <SmoothScrollProvider>{children}</SmoothScrollProvider>
       </body>
     </html>
   );

@@ -1,6 +1,5 @@
 import type { HTMLAttributes } from 'react';
-import { clsx } from 'clsx';
-import { twMerge } from 'tailwind-merge';
+import { cn } from '@/lib/utils';
 
 export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
   variant?: 'teal' | 'emerald' | 'amber' | 'rose' | 'slate' | 'cyan';
@@ -20,7 +19,7 @@ export function Badge({ className, variant = 'slate', children, ...props }: Badg
   };
 
   return (
-    <span className={twMerge(clsx(base, variants[variant], className))} {...props}>
+    <span className={cn(base, variants[variant], className)} {...props}>
       {children}
     </span>
   );
