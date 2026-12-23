@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
 import { Navbar } from '@/components/layout/navbar';
 import { Footer } from '@/components/layout/footer';
-import { WorkflowSection } from '@/features/workflow';
-import { FaqSection } from '@/features/faq';
-import { CtaSection } from '@/features/cta';
+import { WorkflowSection } from '@/app/workflow/_components/workflow-section';
+import { FaqSection } from '@/components/shared/faq-section';
+import { CtaSection } from '@/components/shared/cta-section';
 
 export const metadata: Metadata = {
   title: '5-Minute Clinical Diagnostic Cycle — Pathiq LabOS',

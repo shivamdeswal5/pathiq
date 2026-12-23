@@ -3,7 +3,7 @@
 import { Calculator, GitBranch, PlayCircle } from 'lucide-react';
 import { FloatingActionMenu, type FloatingActionOption } from '@/components/animations';
 import { WhatsAppIcon } from '@/components/ui/whatsapp-icon';
-import { config } from '@/lib/config';
+import { config } from '@/config/site';
 
 export function FloatingDock() {
   const options: FloatingActionOption[] = [

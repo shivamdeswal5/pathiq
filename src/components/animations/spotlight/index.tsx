@@ -1,9 +1,8 @@
 'use client';
 
-import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import {
   motion,
-  useMotionValue,
   useReducedMotion,
   useSpring,
   useTransform,
@@ -139,61 +138,5 @@ export function CursorSpotlight({
         top: spotlightTop,
       }}
     />
-  );
-}
-
-interface Perspective3DStageProps {
-  children: ReactNode;
-  className?: string;
-  maxTiltDeg?: number;
-}
-
-/**
- * Interactive 3D perspective stage that tilts smoothly with pointer movement
- * and pairs with CursorSpotlight for tactile hardware depth without external CDN assets.
- */
-export function Perspective3DStage({
-  children,
-  className,
-  maxTiltDeg = 4.5,
-}: Perspective3DStageProps) {
-  const stageRef = useRef<HTMLDivElement>(null);
-  const prefersReducedMotion = useReducedMotion();
-
-  const rawX = useMotionValue(0);
-  const rawY = useMotionValue(0);
-  const rotateX = useSpring(rawX, { stiffness: 180, damping: 24 });
-  const rotateY = useSpring(rawY, { stiffness: 180, damping: 24 });
-
-  if (prefersReducedMotion) {
-    return <div className={className}>{children}</div>;
-  }
-
-  return (
-    <div className={cn('[perspective:1400px]', className)}>
-      <motion.div
-        ref={stageRef}
-        onPointerMove={(event) => {
-          const rect = stageRef.current?.getBoundingClientRect();
-          if (!rect || rect.width === 0 || rect.height === 0) return;
-          const normX = (event.clientX - rect.left) / rect.width - 0.5;
-          const normY = (event.clientY - rect.top) / rect.height - 0.5;
-          rawY.set(normX * maxTiltDeg * 2);
-          rawX.set(-normY * maxTiltDeg * 2);
-        }}
-        onPointerLeave={() => {
-          rawX.set(0);
-          rawY.set(0);
-        }}
-        style={{
-          rotateX,
-          rotateY,
-          transformStyle: 'preserve-3d',
-        }}
-        className="relative"
-      >
-        {children}
-      </motion.div>
-    </div>
   );
 }

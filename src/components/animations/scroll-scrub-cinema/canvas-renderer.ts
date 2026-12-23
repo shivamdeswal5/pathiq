@@ -1,4 +1,4 @@
-export const CINEMA_RENDER_CONFIG = {
+const CINEMA_RENDER_CONFIG = {
   maxDollyScaleDelta: 0.045,
   bottomScrimAlpha: 0.88,
   topScrimAlpha: 0.42,

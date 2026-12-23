@@ -7,70 +7,66 @@ export interface PlanData {
   tagline: string;
   monthlyPrice: number;
   yearlyPrice: number;
-  maxDailySamplesLabel: string;
-  maxDailySamplesCeiling: number;
+  maxStaff: number;
+  maxMonthlySamples: number;
   popular?: boolean;
   features: string[];
 }
 
+/** Must say the same as the plans in the backend (labOS-service, seed-default-platform-plans): labs pay for these facts. */
 export const PRICING_PLANS: readonly PlanData[] = [
   {
     id: 'starter',
     slug: 'STARTER',
     name: 'Starter Lab',
-    tagline: 'Ideal for solo biochemists and new labs doing 10–25 samples/day.',
+    tagline: 'For new labs run by one or two people.',
     monthlyPrice: 499,
     yearlyPrice: 4990,
-    maxDailySamplesLabel: '25 samples/day',
-    maxDailySamplesCeiling: 25,
+    maxStaff: 2,
+    maxMonthlySamples: 500,
     features: [
-      'Up to 2 Staff / Technician Logins',
-      'Up to 600 Monthly Samples',
-      '✨ AI Clinical Remarks & WhatsApp Explainer',
-      '50×25mm Thermal Barcode Printing',
-      'Pre-Printed Letterhead Margin Calibration',
-      '1-Click WhatsApp PDF Report Delivery',
-      'Daily Front-Desk Cash & Counter Ledger',
+      'Up to 2 staff accounts',
+      'Up to 500 samples a month',
+      'Barcode stickers (50×25mm)',
+      'Printing on your own letterhead',
+      'PDF reports on WhatsApp',
+      'Patient bills and payments',
+      'Referring doctors and their accounts',
     ],
   },
   {
     id: 'growth',
     slug: 'GROWTH',
     name: 'Growth Lab',
-    tagline: 'The sweet spot for active standalone labs doing 25–60 samples/day.',
+    tagline: 'For busy labs that work with doctors and send tests out.',
     monthlyPrice: 999,
     yearlyPrice: 9990,
-    maxDailySamplesLabel: '60 samples/day',
-    maxDailySamplesCeiling: 60,
+    maxStaff: 6,
+    maxMonthlySamples: 2000,
     popular: true,
     features: [
-      'Up to 5 Staff & Phlebotomist Logins',
-      'Up to 2,000 Monthly Samples',
-      'Everything in Starter Tier',
-      '✨ AI Clinical Remarks & WhatsApp Explainer',
-      'Doctor Referral Commission Ledger (TDS 194H)',
-      'Direct USB / Bluetooth Barcode Scanner Intake',
-      'NABL Outsourced Sample Sync Tracking',
-      'Multi-Counter Cash Drawers & Reconciliation',
+      'Up to 6 staff accounts',
+      'Up to 2,000 samples a month',
+      'Everything in Starter',
+      'Tests sent to other laboratories',
+      'Expenses and profit',
     ],
   },
   {
     id: 'scale',
     slug: 'SCALE',
     name: 'Scale Lab',
-    tagline: 'For high-volume centers, home collection networks, or expanding labs.',
+    tagline: 'For larger labs that also collect samples at home.',
     monthlyPrice: 1999,
     yearlyPrice: 19990,
-    maxDailySamplesLabel: 'Unlimited samples',
-    maxDailySamplesCeiling: Number.POSITIVE_INFINITY,
+    maxStaff: 20,
+    maxMonthlySamples: 10000,
     features: [
-      'Unlimited Staff & Phlebotomist Logins',
-      'Unlimited Monthly Sample Accessions',
-      'Everything in Growth Tier',
-      '✨ Priority AI Engine & Custom Clinical Rules',
-      'Home Phlebotomy Booking Workstation',
-      'Priority Support Line',
-      'Custom Letterhead Offset Calibration Profiles',
+      'Up to 20 staff accounts',
+      'Up to 10,000 samples a month',
+      'Everything in Growth',
+      'Home collections',
+      'Priority support',
     ],
   },
 ] as const;
@@ -85,9 +81,9 @@ export function formatInr(amount: number): string {
   return inrFormatter.format(amount);
 }
 
+const WORKING_DAYS_PER_MONTH = 26;
+
 export function getRecommendedPlanForVolume(samplesPerDay: number): PlanData {
-  return (
-    PRICING_PLANS.find((plan) => samplesPerDay <= plan.maxDailySamplesCeiling) ??
-    PRICING_PLANS[PRICING_PLANS.length - 1]
-  );
+  const samplesPerMonth = samplesPerDay * WORKING_DAYS_PER_MONTH;
+  return PRICING_PLANS.find((plan) => samplesPerMonth <= plan.maxMonthlySamples) ?? PRICING_PLANS[PRICING_PLANS.length - 1];
 }

@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
 import { Navbar } from '@/components/layout/navbar';
 import { Footer } from '@/components/layout/footer';
-import { PricingSection } from '@/features/pricing';
-import { FaqSection } from '@/features/faq';
-import { CtaSection } from '@/features/cta';
+import { PricingSection } from '@/components/shared/pricing-section';
+import { FaqSection } from '@/components/shared/faq-section';
+import { CtaSection } from '@/components/shared/cta-section';
 
 export const metadata: Metadata = {
   title: 'Transparent Pricing — Pathiq Diagnostic Lab Operating System',

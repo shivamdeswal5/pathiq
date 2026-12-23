@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next';
-import { config } from '@/lib/config';
+import { config } from '@/config/site';
 
 export default function robots(): MetadataRoute.Robots {
   const baseUrl = config.siteUrl;

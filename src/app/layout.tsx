@@ -2,8 +2,8 @@ import type { ReactNode } from 'react';
 import type { Metadata, Viewport } from 'next';
 import { IBM_Plex_Mono, Inter, Manrope } from 'next/font/google';
 import './globals.css';
-import { SmoothScrollProvider } from '@/components/providers/smooth-scroll-provider';
-import { config } from '@/lib/config';
+import { SmoothScrollProvider } from '@/providers/smooth-scroll-provider';
+import { config } from '@/config/site';
 import { PRICING_PLANS } from '@/lib/pricing';
 
 const manrope = Manrope({

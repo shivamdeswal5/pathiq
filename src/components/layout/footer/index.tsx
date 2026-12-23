@@ -4,7 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { ShieldCheck } from 'lucide-react';
 import { Container } from '@/components/ui/container';
-import { config } from '@/lib/config';
+import { config } from '@/config/site';
 
 export function Footer() {
   return (

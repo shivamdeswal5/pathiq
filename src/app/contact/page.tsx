@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { Navbar } from '@/components/layout/navbar';
 import { Footer } from '@/components/layout/footer';
-import { ContactSection } from '@/features/contact';
+import { ContactSection } from '@/app/contact/_components/contact-section';
 
 export const metadata: Metadata = {
   title: 'Contact & Custom Lab Setup — Pathiq LabOS',

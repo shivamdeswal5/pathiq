@@ -6,7 +6,7 @@ import Image from 'next/image';
 import { motion, useReducedMotion, useScroll } from 'motion/react';
 import { ArrowRight, Menu, X } from 'lucide-react';
 import { Container } from '@/components/ui/container';
-import { config } from '@/lib/config';
+import { config } from '@/config/site';
 
 const NAV_LINKS = [
   { label: 'How It Works', href: '/#how-it-works' },
