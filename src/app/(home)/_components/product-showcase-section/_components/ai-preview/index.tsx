@@ -1,6 +1,5 @@
 import { ShieldCheck, Sparkles } from 'lucide-react';
 import { ClinicalDraftCard } from './_components/clinical-draft-card';
-import { PatientExplainerCard } from './_components/patient-explainer-card';
 
 export function AiPreview() {
   return (
@@ -12,13 +11,13 @@ export function AiPreview() {
           </div>
           <div>
             <div className="font-bold text-slate-900 text-sm flex items-center gap-2">
-              <span>AI Clinical Co-Pilot &amp; Bilingual Explainer</span>
+              <span>AI Assistant for Remarks</span>
               <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-teal-100 text-teal-800">
                 NEW
               </span>
             </div>
             <div className="text-[10px] text-slate-500 font-mono">
-              Provisional impression drafting for pathologists + layperson WhatsApp explanations for patients.
+              Drafts remarks for the pathologist, who edits and signs them. Patients never read AI text.
             </div>
           </div>
         </div>
@@ -28,10 +27,7 @@ export function AiPreview() {
           <span>NMC Act 2019 &amp; NABL ISO 15189 Aligned</span>
         </div>
       </div>
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <ClinicalDraftCard />
-        <PatientExplainerCard />
-      </div>
+      <ClinicalDraftCard />
     </div>
   );
 }

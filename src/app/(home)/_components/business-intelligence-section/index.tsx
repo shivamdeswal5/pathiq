@@ -32,7 +32,7 @@ export function BusinessIntelligenceSection() {
           <ScrollReveal direction="up" delay={0.12}>
             <p className="text-base sm:text-lg text-slate-300 leading-relaxed">
               Track patient invoices, daily UPI vs. cash drawers, outsourced reference lab fees,
-              doctor referral ledgers, and operational lab expenses inside one financial console.
+              and operational lab expenses inside one financial console.
             </p>
           </ScrollReveal>
         </div>

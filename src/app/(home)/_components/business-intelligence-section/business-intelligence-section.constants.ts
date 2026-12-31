@@ -53,9 +53,9 @@ export const BI_LEDGER_FLOWS: readonly LedgerFlowSample[] = [
   },
   {
     module: '/referrals',
-    title: 'Referring Clinician Ledger',
+    title: 'Referring Doctors',
     scope: 'Implemented Core',
-    amount: 'Manual Settlement',
-    note: 'Neutral record-keeping ledger by clinic without automated payouts',
+    amount: 'Reports on Time',
+    note: 'Patients sent this month and reports still waiting, for each doctor',
   },
 ] as const;

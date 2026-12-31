@@ -29,10 +29,10 @@ const COMPARISON_ROWS = [
     pathiq: '1-Click WhatsApp report link + QR portal',
   },
   {
-    feature: 'Referring Doctor Ledger',
-    paper: 'Pocket diary (manual tallying)',
-    hospitalEhr: 'Separate enterprise accounting add-on',
-    pathiq: 'Built-in referral ledger with manual settlement',
+    feature: 'Referring Doctors',
+    paper: 'Pocket diary',
+    hospitalEhr: 'Separate module',
+    pathiq: 'Patients sent and reports on time, for each doctor',
   },
   {
     feature: 'Onboarding & Setup',

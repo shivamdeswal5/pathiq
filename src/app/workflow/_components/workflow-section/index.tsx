@@ -60,15 +60,15 @@ const stages: WorkflowStageProps[] = [
   {
     stepNumber: '04',
     badge: 'Patient Delight',
-    title: 'Certified Pathologist Sign-Off, WhatsApp PDF & Bilingual AI Explainer',
+    title: 'Certified Pathologist Sign-Off, WhatsApp PDF & a Page Patients Can Read',
     timeEstimate: 'Sub-Second Dispatch',
     problem:
       'Downloading PDFs, manually saving phone contacts, and answering repeated anxious phone calls asking "Report mein kya aaya hai?" wastes hours every evening.',
     solution:
-      'Deliver certified reports in 1 click directly to WhatsApp with tamper-proof QR tokens. Includes an AI-generated Bilingual Smart Health Summary (Hindi & English) that explains findings in plain words and directs patients to their doctor.',
+      'Deliver certified reports in 1 click directly to WhatsApp with tamper-proof QR tokens. The patient’s page shows what is outside normal first, in Hindi or English, and directs them to their doctor.',
     highlights: [
       'Direct WhatsApp message link with personalized patient greeting',
-      '✨ Bilingual Patient Health Summary (Hindi & English) explaining findings in plain words',
+      'Results outside normal first, in Hindi or English',
       'Tamper-proof public QR verification token prevents forged report disputes',
       'Drastically cuts down on patient phone calls asking "What does my report mean?"',
     ],
@@ -77,16 +77,16 @@ const stages: WorkflowStageProps[] = [
   {
     stepNumber: '05',
     badge: 'Commercial Growth',
-    title: 'Referring Doctor Revenue Ledgers & Shift Cash Reconciliation',
+    title: 'Referring Doctors & the Daily Cash Count',
     timeEstimate: 'Daily Peace of Mind',
     problem:
-      'Tracking doctor referral arrangements in pocket diaries causes end-of-month disputes, and cash leaks between morning and evening staff shifts.',
+      'Doctors phone to ask for reports that are late, and cash goes missing between the drawer and the register.',
     solution:
-      'Maintain clean, neutral records of referring doctors and clinic associations. Automatically logs referred tests and generates running revenue ledgers with 1-click settlement statements under lab owner manual control.',
+      'See for each doctor which reports are still waiting and which went out on time. At the end of the day, count the cash and see at once whether it matches.',
     highlights: [
-      'Doctor directory with clinic association and agreed referral arrangement',
-      'Automated running ledger tracking tests referred and accrued balances',
-      '1-click monthly settlement statement export with patient-wise audit trail',
+      'Every doctor with their clinic, phone and patients this month',
+      'Reports not ready and reports on time, for each doctor',
+      'Daily cash count: what should be there, what is there, and the difference',
     ],
     icon: Wallet,
   },

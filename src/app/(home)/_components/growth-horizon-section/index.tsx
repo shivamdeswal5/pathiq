@@ -8,7 +8,7 @@ const LIVE_FOUNDATIONS = [
   'Single-location lab tenancy with clean data isolation',
   'Role-based access for Owner, Pathologist, Technician & Phlebotomist',
   '50×25mm tube label printing, custom panels & in-lab stationery margin calibration',
-  'Daily billing invoices, expense tracking, outsourced logs & referral ledger',
+  'Daily billing invoices, expense tracking, outsourced tests & referring doctors',
 ] as const;
 
 const FUTURE_HORIZON = [

@@ -79,17 +79,17 @@ export const LAB_NETWORK_OUTPUTS: readonly LabNetworkNodeData[] = [
     title: 'Patient WhatsApp',
     subtitle: 'Report Link & QR Portal',
     detail:
-      'Send verified report links on WhatsApp with a public QR verification page and bilingual Hindi/English smart summary.',
+      'Send verified report links on WhatsApp with a public QR verification page and the results in plain Hindi or English.',
     metric: 'Public QR Portal',
     icon: MessageCircle,
   },
   {
     id: 'ledger',
     side: 'output',
-    title: 'Doctor & Billing Ledger',
-    subtitle: 'Cash, UPI & Referrals',
+    title: 'Doctors & Billing',
+    subtitle: 'Cash, UPI & Doctors',
     detail:
-      'Maintains neutral referring-doctor records (manual settlement) alongside patient invoices and operational lab expenses.',
+      'Shows which doctors wait for a report, beside patient bills and lab expenses.',
     metric: 'Billing & Expenses',
     icon: BadgePercent,
   },

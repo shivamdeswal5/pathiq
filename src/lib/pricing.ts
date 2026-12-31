@@ -31,7 +31,7 @@ export const PRICING_PLANS: readonly PlanData[] = [
       'Printing on your own letterhead',
       'PDF reports on WhatsApp',
       'Patient bills and payments',
-      'Referring doctors and their accounts',
+      'Referring doctors, with reports on time',
     ],
   },
   {

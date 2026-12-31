@@ -2,7 +2,7 @@ import type { ComponentType } from 'react';
 import { WorklistView } from './_components/worklist-view';
 import { ResultEntryView } from './_components/result-entry-view';
 import { OutsourcedSyncView } from './_components/outsourced-sync-view';
-import { ReferralLedgerView } from './_components/referral-ledger-view';
+import { ReferringDoctorsView } from './_components/referring-doctors-view';
 import { WhatsappReportView } from './_components/whatsapp-report-view';
 import { AiPreview } from './_components/ai-preview';
 import { CatalogPreview } from './_components/catalog-preview';
@@ -52,9 +52,9 @@ export const PRODUCT_SHOWCASE_TABS: readonly ProductShowcaseTab[] = [
   },
   {
     id: 'referrals',
-    label: 'Doctor Ledger',
+    label: 'Doctors',
     route: '/referrals',
-    caption: 'Neutral record-keeping for referring clinicians with manual settlement.',
+    caption: 'See which doctors wait for a report, and whether their reports went out on time.',
   },
   {
     id: 'delivery',
@@ -71,8 +71,8 @@ export const PRODUCT_SHOWCASE_TABS: readonly ProductShowcaseTab[] = [
   {
     id: 'ai',
     label: 'AI Assistant',
-    route: '/v/[token]',
-    caption: 'Provisional remark drafting and bilingual Hindi/English patient summaries.',
+    route: '/reports/[id]/entry',
+    caption: 'Drafts remarks for the pathologist to edit and sign.',
   },
   {
     id: 'catalog',
@@ -104,7 +104,7 @@ export const PRODUCT_VIEW_REGISTRY: Record<ProductViewId, ComponentType> = {
   worklist: WorklistView,
   entry: ResultEntryView,
   outsourced: OutsourcedSyncView,
-  referrals: ReferralLedgerView,
+  referrals: ReferringDoctorsView,
   delivery: WhatsappReportView,
   letterhead: LetterheadScrubber,
   ai: AiPreview,

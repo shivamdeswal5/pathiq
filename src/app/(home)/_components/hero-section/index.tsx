@@ -77,7 +77,7 @@ export function Hero() {
 
           <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-lg">
             Move from handwritten registers to calibrated diagnostic printouts, 50×25mm tube
-            labels, outsourced test merging, referral ledgers, and daily cash/UPI &amp; lab expense
+            labels, outsourced test merging, referring doctors, and daily cash/UPI &amp; lab expense
             tracking — without hospital LIMS bloat.
           </p>
 

@@ -22,16 +22,16 @@ const faqsData = [
     a: 'Pathiq supports instant 1-click WhatsApp delivery directly from the test sign-off screen with pre-filled patient greetings and authenticated download links. There are zero hidden per-message SMS costs.',
   },
   {
-    q: 'How does the AI Clinical Assistant and Bilingual Explainer work? Is it legally compliant?',
-    a: 'Pathiq includes an integrated AI assistant powered by clinical guardrails aligned with Indian medical standards. For pathologists, it analyzes out-of-range parameters to draft provisional differential impressions while keeping final edit and sign-off authority strictly under clinician control. For patients, it generates an easy-to-understand Bilingual Smart Summary (Hindi & English) on their WhatsApp report link, explicitly directing them to consult their treating physician.',
+    q: 'How does the AI assistant work, and what does the patient see?',
+    a: 'The assistant can draft remarks for the pathologist, who edits and signs them. Patients never read text written by AI: their link shows the signed results, those outside normal first, in Hindi or English, and tells them to ask their doctor.',
   },
   {
     q: 'What happens when my 14-day free trial ends?',
     a: 'You can upgrade in under 60 seconds using any domestic UPI application (PhonePe, Google Pay, Paytm) or NetBanking. In accordance with our Patient Safety Invariant, if payment is delayed, our 72-hour grace period ensures you can always access, view, and print existing patient reports.',
   },
   {
-    q: 'Can we track commissions paid to referring doctors and clinics?',
-    a: 'Yes. Pathiq includes a dedicated Doctor Referral Ledger. You can configure individual doctor commission percentages or flat cuts, log referring clinics during patient intake, and generate end-of-month settlement sheets.',
+    q: 'Can we keep track of the doctors who send us patients?',
+    a: 'Yes. For each doctor you see the patients they sent, the reports still waiting and the reports that went out on time. Pathiq does not calculate commission for doctors: India’s medical code does not allow doctors to take it.',
   },
   {
     q: 'Can our lab get manual onboarding or custom setup from your team?',

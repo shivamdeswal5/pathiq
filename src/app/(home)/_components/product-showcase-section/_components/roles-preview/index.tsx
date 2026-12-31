@@ -10,8 +10,8 @@ const roles = [
     color: 'emerald',
     badge: 'Full Administrative Authority',
     description:
-      'Complete visibility over diagnostic revenue, doctor commission ledgers, expense profit/loss, and staff management.',
-    permissions: ['Reports Finalize', 'Doctor Ledgers', 'P&L Analytics', 'RBAC Simulation'],
+      'Complete visibility over diagnostic revenue, referring doctors, lab expenses, and staff management.',
+    permissions: ['Reports Finalize', 'Doctors', 'P&L Analytics', 'RBAC Simulation'],
   },
   {
     role: 'CONSULTANT PATHOLOGIST',
@@ -28,7 +28,7 @@ const roles = [
     color: 'cyan',
     badge: 'Operational Bench Access',
     description:
-      'High-speed bench data entry and accession intake. Strictly restricted from viewing doctor referral cuts or financial books.',
+      'High-speed bench data entry and accession intake. Strictly restricted from the lab’s financial books.',
     permissions: ['Result Entry', 'Accession Intake', 'Sample Batching', 'Normal Range Fill'],
   },
   {

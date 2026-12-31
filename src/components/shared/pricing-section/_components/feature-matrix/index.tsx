@@ -43,14 +43,14 @@ const matrixSections: { title: string; features: FeatureRow[] }[] = [
       { name: 'PDF reports on WhatsApp', starter: true, growth: true, scale: true },
       { name: 'Staff titles as you write them (no forced “Dr.”)', starter: true, growth: true, scale: true },
       { name: 'AI draft remarks, checked by your pathologist', starter: true, growth: true, scale: true },
-      { name: 'Report summary for patients in Hindi and English', starter: true, growth: true, scale: true },
+      { name: 'Results page for patients in Hindi and English', starter: true, growth: true, scale: true },
     ],
   },
   {
     title: 'Money',
     features: [
       { name: 'Patient bills and payments', starter: true, growth: true, scale: true },
-      { name: 'Referring doctors and their accounts', starter: true, growth: true, scale: true },
+      { name: 'Referring doctors, with reports on time', starter: true, growth: true, scale: true },
       { name: 'Expenses and profit', starter: false, growth: true, scale: true },
     ],
   },
