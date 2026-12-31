@@ -12,7 +12,7 @@ export interface Plan {
 /** Must say the same as the plans in the backend (labOS-service, seed-default-platform-plans): labs pay for these facts. */
 export const PLANS: readonly Plan[] = [
   {
-    name: 'Starter', tagline: 'One or two people', monthlyPrice: 499, yearlyPrice: 4990, staff: 2, monthlySamples: 500,
+    name: 'Starter', tagline: 'One or two people', monthlyPrice: 499, yearlyPrice: 4990, staff: 2, monthlySamples: 1250,
     adds: [
       'Samples, stickers, results and signing',
       'Printing on your own letterhead, and PDF',
