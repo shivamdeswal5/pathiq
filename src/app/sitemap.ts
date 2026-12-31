@@ -1,51 +1,8 @@
 import type { MetadataRoute } from 'next';
-import { config } from '@/config/site';
+import { SITE } from '@/config/site';
+
+const PATHS = ['', '/how-it-works', '/sample-report', '/pricing', '/contact', '/privacy', '/terms', '/refund-policy'];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = config.siteUrl;
-
-  return [
-    {
-      url: baseUrl,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 1.0,
-    },
-    {
-      url: `${baseUrl}/workflow`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/pricing`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.95,
-    },
-    {
-      url: `${baseUrl}/contact`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/terms`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.5,
-    },
-    {
-      url: `${baseUrl}/privacy`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.5,
-    },
-    {
-      url: `${baseUrl}/refund-policy`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.5,
-    },
-  ];
+  return PATHS.map((path) => ({ url: `${SITE.url}${path}` }));
 }

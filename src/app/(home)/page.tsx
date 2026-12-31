@@ -1,48 +1,41 @@
-import { Navbar } from '@/components/layout/navbar';
-import { Footer } from '@/components/layout/footer';
-import { FloatingDock } from '@/components/layout/floating-dock';
-import { ChapterRail, type ChapterItem } from '@/components/animations';
-import { Hero } from '@/app/(home)/_components/hero-section';
-import { StorytellingSuite } from '@/app/(home)/_components/storytelling-section';
-import { ProductShowcaseSection } from '@/app/(home)/_components/product-showcase-section';
-import { BusinessIntelligenceSection } from '@/app/(home)/_components/business-intelligence-section';
-import { LabNetworkSection } from '@/app/(home)/_components/lab-network-section';
-import { GrowthHorizonSection } from '@/app/(home)/_components/growth-horizon-section';
-import { PricingSection } from '@/components/shared/pricing-section';
-import { RoiCalculator } from '@/app/(home)/_components/roi-calculator';
-import { Comparison } from '@/app/(home)/_components/comparison-section';
-import { FaqSection } from '@/components/shared/faq-section';
-import { CtaSection } from '@/components/shared/cta-section';
+import type { Metadata } from 'next';
+import Image from 'next/image';
+import { PlanPicker } from '@/components/shared/plan-picker';
+import { Questions } from '@/components/shared/questions';
+import today from '@/images/today.webp';
+import { TRIAL_DAYS } from '@/lib/pricing';
+import { Abilities } from './_components/abilities';
+import { Story } from './_components/story';
 
-const LANDING_CHAPTERS: readonly ChapterItem[] = [
-  { id: 'hero', code: '01', label: 'Hero' },
-  { id: 'how-it-works', code: '02', label: 'Clinical Film' },
-  { id: 'product', code: '03', label: 'Studio' },
-  { id: 'economics', code: '04', label: 'Economics' },
-  { id: 'network', code: '05', label: 'Network' },
-  { id: 'pricing', code: '06', label: 'Pricing' },
-] as const;
+export const metadata: Metadata = { alternates: { canonical: '/' } };
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#09111B] text-[#F4F5F2]">
-      <Navbar />
-      <ChapterRail chapters={LANDING_CHAPTERS} />
-      <main className="flex-1">
-        <Hero />
-        <StorytellingSuite />
-        <ProductShowcaseSection />
-        <BusinessIntelligenceSection />
-        <LabNetworkSection />
-        <GrowthHorizonSection />
-        <PricingSection />
-        <RoiCalculator />
-        <Comparison />
-        <FaqSection />
-        <CtaSection />
-      </main>
-      <Footer />
-      <FloatingDock />
-    </div>
+    <>
+      <Story />
+      <section className="overflow-clip bg-card px-gutter py-[clamp(5rem,11vw,10rem)]">
+        <h2 className="headline max-w-[14ch] text-title">The whole day on one screen.</h2>
+        <p className="mt-5 max-w-[46ch] text-lg text-muted-foreground">
+          What is late, what is ready to sign, what came in and what is still owed. This is the real product, with made-up patients.
+        </p>
+        <Image
+          src={today}
+          alt="The Today page: samples in order of urgency, with the money received and still to collect"
+          sizes="(max-width: 700px) 170vw, 90vw"
+          className="mt-[6vw] rounded-2xl shadow-lifted max-sm:w-[170vw] max-sm:max-w-none"
+        />
+      </section>
+      <Abilities />
+      <section className="px-gutter py-[clamp(5rem,11vw,10rem)]">
+        <h2 className="headline text-title">The price is on the page.</h2>
+        <p className="mt-5 max-w-[46ch] text-lg text-muted-foreground">
+          For labs in India. The first {TRIAL_DAYS} days are free, and you do not give a card number.
+        </p>
+        <div className="mt-[5vw]">
+          <PlanPicker />
+        </div>
+      </section>
+      <Questions />
+    </>
   );
 }

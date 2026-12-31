@@ -1,89 +1,38 @@
-export type PlanSlug = 'STARTER' | 'GROWTH' | 'SCALE';
-
-export interface PlanData {
-  id: string;
+export interface Plan {
   name: string;
-  slug: PlanSlug;
   tagline: string;
   monthlyPrice: number;
   yearlyPrice: number;
-  maxStaff: number;
-  maxMonthlySamples: number;
-  popular?: boolean;
-  features: string[];
+  staff: number;
+  monthlySamples: number;
+  /** What it has more than the plan before it. */
+  adds: readonly string[];
 }
 
 /** Must say the same as the plans in the backend (labOS-service, seed-default-platform-plans): labs pay for these facts. */
-export const PRICING_PLANS: readonly PlanData[] = [
+export const PLANS: readonly Plan[] = [
   {
-    id: 'starter',
-    slug: 'STARTER',
-    name: 'Starter Lab',
-    tagline: 'For new labs run by one or two people.',
-    monthlyPrice: 499,
-    yearlyPrice: 4990,
-    maxStaff: 2,
-    maxMonthlySamples: 500,
-    features: [
-      'Up to 2 staff accounts',
-      'Up to 500 samples a month',
-      'Barcode stickers (50×25mm)',
-      'Printing on your own letterhead',
-      'PDF reports on WhatsApp',
-      'Patient bills and payments',
-      'Referring doctors, with reports on time',
+    name: 'Starter', tagline: 'One or two people', monthlyPrice: 499, yearlyPrice: 4990, staff: 2, monthlySamples: 500,
+    adds: [
+      'Samples, stickers, results and signing',
+      'Printing on your own letterhead, and PDF',
+      'The report on the patient’s phone, in English and Hindi',
+      'Bills, part payments and money still owed',
+      'Your doctors: patients sent, and reports on time',
     ],
   },
   {
-    id: 'growth',
-    slug: 'GROWTH',
-    name: 'Growth Lab',
-    tagline: 'For busy labs that work with doctors and send tests out.',
-    monthlyPrice: 999,
-    yearlyPrice: 9990,
-    maxStaff: 6,
-    maxMonthlySamples: 2000,
-    popular: true,
-    features: [
-      'Up to 6 staff accounts',
-      'Up to 2,000 samples a month',
-      'Everything in Starter',
-      'Tests sent to other laboratories',
-      'Expenses and profit',
-    ],
+    name: 'Growth', tagline: 'A small team that also sends tests out', monthlyPrice: 999, yearlyPrice: 9990, staff: 6, monthlySamples: 2000,
+    adds: ['Tests you send to other labs', 'What the lab spends, and the month in numbers'],
   },
   {
-    id: 'scale',
-    slug: 'SCALE',
-    name: 'Scale Lab',
-    tagline: 'For larger labs that also collect samples at home.',
-    monthlyPrice: 1999,
-    yearlyPrice: 19990,
-    maxStaff: 20,
-    maxMonthlySamples: 10000,
-    features: [
-      'Up to 20 staff accounts',
-      'Up to 10,000 samples a month',
-      'Everything in Growth',
-      'Home collections',
-      'Priority support',
-    ],
+    name: 'Scale', tagline: 'A busy lab with home visits', monthlyPrice: 1999, yearlyPrice: 19990, staff: 20, monthlySamples: 10000,
+    adds: ['Home visits, from booking to the lab'],
   },
-] as const;
+];
 
-const inrFormatter = new Intl.NumberFormat('en-IN', {
-  style: 'currency',
-  currency: 'INR',
-  maximumFractionDigits: 0,
-});
+export const TRIAL_DAYS = 14;
+export const WORKING_DAYS = 25;
 
-export function formatInr(amount: number): string {
-  return inrFormatter.format(amount);
-}
-
-const WORKING_DAYS_PER_MONTH = 26;
-
-export function getRecommendedPlanForVolume(samplesPerDay: number): PlanData {
-  const samplesPerMonth = samplesPerDay * WORKING_DAYS_PER_MONTH;
-  return PRICING_PLANS.find((plan) => samplesPerMonth <= plan.maxMonthlySamples) ?? PRICING_PLANS[PRICING_PLANS.length - 1];
-}
+export const formatRupees = (amount: number, decimals = 0): string =>
+  amount.toLocaleString('en-IN', { style: 'currency', currency: 'INR', minimumFractionDigits: decimals, maximumFractionDigits: decimals });

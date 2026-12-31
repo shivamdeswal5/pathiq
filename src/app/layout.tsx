@@ -1,128 +1,40 @@
 import type { ReactNode } from 'react';
 import type { Metadata, Viewport } from 'next';
-import { IBM_Plex_Mono, Inter, Manrope } from 'next/font/google';
+import { SiteFooter } from '@/components/layout/site-footer';
+import { SiteHeader } from '@/components/layout/site-header';
+import { SITE } from '@/config/site';
+import { schibstedGrotesk } from './fonts';
 import './globals.css';
-import { SmoothScrollProvider } from '@/providers/smooth-scroll-provider';
-import { config } from '@/config/site';
-import { PRICING_PLANS } from '@/lib/pricing';
-
-const manrope = Manrope({
-  subsets: ['latin'],
-  variable: '--font-manrope',
-  display: 'swap',
-});
-
-const inter = Inter({
-  subsets: ['latin'],
-  variable: '--font-inter',
-  display: 'swap',
-});
-
-const ibmPlexMono = IBM_Plex_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-ibm-plex-mono',
-  display: 'swap',
-});
-
-const SITE_URL = config.siteUrl;
-
-export const viewport: Viewport = {
-  themeColor: '#101D2D',
-  width: 'device-width',
-  initialScale: 1,
-};
 
 export const metadata: Metadata = {
-  metadataBase: SITE_URL ? new URL(SITE_URL) : undefined,
-  title: 'Pathiq LabOS — Your Lab Deserves Better Than Paper',
-  description:
-    'A clinical laboratory operating system built for independent diagnostic labs. Sample registration, 50×25mm thermal barcodes, calibrated letterhead reporting, referral tracking, outsourced test workflows, and diagnostic P&L.',
-  keywords: [
-    'pathology lab software',
-    'diagnostic lab management system',
-    'LIMS India',
-    'thermal barcode printer 50x25mm',
-    'letterhead alignment software',
-    'whatsapp lab report delivery',
-    'outsourced reference lab tracking',
-    'pathology billing software India',
-  ],
-  authors: [{ name: 'Pathiq Health Technologies' }],
-  creator: 'Pathiq',
-  publisher: 'Pathiq',
+  metadataBase: new URL(SITE.url),
+  title: { default: `${SITE.name}: your lab, off paper`, template: `%s | ${SITE.name}` },
+  description: 'From the label on the tube to a signed report the patient can read. Software for independent diagnostic labs with a small team.',
   icons: {
-    icon: '/favicon.ico',
-    shortcut: '/favicon-16x16.png',
+    icon: [
+      { url: '/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
+      { url: '/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
+    ],
     apple: '/apple-touch-icon.png',
   },
-  openGraph: {
-    type: 'website',
-    locale: 'en_IN',
-    url: SITE_URL,
-    title: 'Pathiq LabOS — Operating System for Independent Diagnostic Labs',
-    description:
-      'Replace handwritten registers with 50×25mm barcodes, letterhead-calibrated reporting, outsourced test merging, and transparent lab economics.',
-    siteName: 'Pathiq',
-    images: [
-      {
-        url: '/og-image.png',
-        width: 1200,
-        height: 630,
-        alt: 'Pathiq Diagnostic Laboratory Operating System',
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Pathiq LabOS — Operating System for Independent Diagnostic Labs',
-    description:
-      'Digital sample intake, letterhead-aligned reports, outsourced test tracking, and lab profitability in one cohesive system.',
-    images: ['/og-image.png'],
-  },
-  alternates: {
-    canonical: SITE_URL,
-  },
-  verification: {
-    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
-  },
+  manifest: '/site.webmanifest',
+  openGraph: { type: 'website', siteName: SITE.name, locale: 'en' },
+  twitter: { card: 'summary_large_image' },
 };
 
-const structuredData = {
-  '@context': 'https://schema.org',
-  '@type': 'SoftwareApplication',
-  name: 'Pathiq LabOS',
-  applicationCategory: 'HealthCareApplication',
-  operatingSystem: 'Web Browser',
-  offers: {
-    '@type': 'AggregateOffer',
-    priceCurrency: 'INR',
-    lowPrice: String(PRICING_PLANS[0].monthlyPrice),
-    highPrice: String(PRICING_PLANS[PRICING_PLANS.length - 1].monthlyPrice),
-    offerCount: String(PRICING_PLANS.length),
-  },
-  description:
-    'Laboratory operations platform built for independent diagnostic centers moving from paper registers to digital workflows.',
-};
+export const viewport: Viewport = { themeColor: '#eef3f3' };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html
-      lang="en"
-      className={`${manrope.variable} ${inter.variable} ${ibmPlexMono.variable}`}
-      suppressHydrationWarning
-    >
-      <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
-        />
-      </head>
-      <body
-        suppressHydrationWarning
-        className="min-h-screen bg-[#101D2D] text-[#F4F5F2] font-sans antialiased selection:bg-[#17C9B0] selection:text-[#101D2D]"
-      >
-        <SmoothScrollProvider>{children}</SmoothScrollProvider>
+    // Browser extensions change these two tags before React starts.
+    <html lang="en" className={schibstedGrotesk.variable} suppressHydrationWarning>
+      <body className="bg-background font-sans text-foreground antialiased" suppressHydrationWarning>
+        <a href="#content" className="sr-only z-20 rounded-lg bg-deep px-5 py-3 text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3">
+          Skip to the content
+        </a>
+        <SiteHeader />
+        <main id="content">{children}</main>
+        <SiteFooter />
       </body>
     </html>
   );

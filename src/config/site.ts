@@ -1,27 +1,22 @@
-const appUrl = process.env.NEXT_PUBLIC_APP_URL || '';
-const adminUrl = process.env.NEXT_PUBLIC_ADMIN_URL || '';
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || '';
-const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '';
+// Next.js puts these in at build time, and only when each is written out in full.
+const appUrl = process.env.NEXT_PUBLIC_APP_URL;
+const apiUrl = process.env.NEXT_PUBLIC_API_URL;
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
 
-if (!appUrl && typeof window !== 'undefined') {
-  console.error('CRITICAL: NEXT_PUBLIC_APP_URL environment variable is not defined.');
+// Stops the build: a website whose main button leads nowhere must not go online.
+if (!appUrl || !apiUrl || !siteUrl) {
+  throw new Error('Set NEXT_PUBLIC_APP_URL, NEXT_PUBLIC_API_URL and NEXT_PUBLIC_SITE_URL (see .env.example)');
 }
 
-if (!siteUrl && typeof window !== 'undefined') {
-  console.error('CRITICAL: NEXT_PUBLIC_SITE_URL environment variable is not defined.');
-}
+const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER;
 
-export const config = {
-  appUrl: appUrl.replace(/\/$/, ''),
-  adminUrl: adminUrl.replace(/\/$/, ''),
-  siteUrl: siteUrl.replace(/\/$/, ''),
-  whatsappNumber,
-  /** Shown only when set: an address nobody reads must not be on the site. */
+export const SITE = {
+  name: 'Pathiq',
+  url: siteUrl,
+  apiUrl,
+  signUpUrl: `${appUrl}/signup`,
+  signInUrl: `${appUrl}/login`,
+  /** Shown only when set: a number or an address that nobody reads must not be on the site. */
+  whatsappUrl: whatsappNumber ? `https://wa.me/${whatsappNumber}` : null,
   supportEmail: process.env.NEXT_PUBLIC_SUPPORT_EMAIL || null,
-  getWhatsAppUrl: (message: string) => {
-    const phone = whatsappNumber.replace(/[^0-9]/g, '');
-    const encoded = encodeURIComponent(message);
-    return `https://wa.me/${phone}?text=${encoded}`;
-  },
 } as const;
-

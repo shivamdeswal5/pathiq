@@ -1,173 +1,127 @@
 @import "tailwindcss";
 
-@theme inline {
-  --font-display: var(--font-manrope), system-ui, sans-serif;
-  --font-sans: var(--font-inter), system-ui, sans-serif;
-  --font-mono: var(--font-ibm-plex-mono), ui-monospace, monospace;
+/* Colours are the lab app's (docs/product/design-direction.md); sizes are the website's own, because it is read from further away. */
+@theme {
+  --font-sans: var(--font-schibsted), system-ui, sans-serif;
 
-  /* Form fields (components/ui, components/form), used on light backgrounds */
-  --color-foreground: var(--ink-dark);
-  --color-muted-foreground: var(--ink-muted);
-  --color-input: #cbd5e1;
-  --color-ring: var(--teal-accessible);
-  --color-destructive: #dc2626;
+  /* The same steps as the lab app: phone under 700, tablet to 1079, computer from 1080. */
+  --breakpoint-sm: 43.75rem;
+  --breakpoint-md: 60rem;
+  --breakpoint-lg: 67.5rem;
+
+  --color-background: #eef3f3;
+  --color-foreground: #0c2329;
+  --color-card: #ffffff;
+  --color-primary: #0b6b78;
+  --color-deep: #06323a;
+  --color-deep-muted: #a9cdd1;
+  --color-mint: #9fe0db;
+  --color-mint-hover: #b9ebe7;
+  --color-muted: #e4ecec;
+  --color-muted-foreground: #40565c;
+  --color-border: #d3dee0;
+  --color-input: #8ba0a4;
+  --color-ring: #0b6b78;
+  /* Amber only for a result outside normal. */
+  --color-amber: #e0a02f;
+  --color-caution: #7a4a00;
+  --color-caution-wash: #fff3dc;
+  --color-normal-zone: #c4e4e3;
+  --color-destructive: #a3211a;
+  --color-signed: #1e6b45;
+  --color-signed-wash: #e3f2ea;
+
+  --radius-lg: 0.75rem;
+
+  --shadow-lifted: 0 40px 80px -40px rgb(6 50 58 / 0.4);
+
+  /* The empty margin at both sides of every page. */
+  --spacing-gutter: max(5vw, 1.25rem);
+
+  --text-display: clamp(2.5rem, min(7.6vw, 15vh), 7.75rem);
+  --text-title: clamp(2.375rem, 5vw, 5rem);
+  --text-heading: clamp(1.75rem, 2.8vw, 2.75rem);
+}
+
+/* On a very large screen everything grows together, so the text is not lost beside the pictures. */
+@media (min-width: 112rem) and (min-height: 56rem) {
+  html {
+    font-size: 118.75%;
+  }
+}
+
+/* The story follows the scroll, unless the visitor asked for less movement, scripts are off, or this device cannot draw it (`data-still`). */
+@custom-variant live {
+  @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+    &:where(:not([data-still], [data-still] *)) {
+      @slot;
+    }
+  }
+}
+
+/* A phone held sideways. */
+@custom-variant short (@media (orientation: landscape) and (max-height: 31rem));
+
+/* Large text: tight, medium weight, in lines of about equal length. Its size comes from text-display, text-title or text-heading. */
+@utility headline {
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+/* The slider over a drawn tube: only its handle shows. */
+@utility tube-range {
+  appearance: none;
+  background: none;
+  touch-action: pan-y;
+
+  &::-webkit-slider-thumb {
+    appearance: none;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 0.625rem solid var(--color-card);
+    border-radius: 50%;
+    background: var(--color-primary);
+    box-shadow: 0 2px 10px rgb(6 50 58 / 0.35);
+  }
+
+  &::-moz-range-thumb {
+    box-sizing: border-box;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 0.625rem solid var(--color-card);
+    border-radius: 50%;
+    background: var(--color-primary);
+    box-shadow: 0 2px 10px rgb(6 50 58 / 0.35);
+  }
 }
 
 @layer base {
-  :root {
-    /* Core Authoritative Palette (marking-site.md) */
-    --navy-canvas: #101D2D;
-    --navy-deep: #0B1522;
-    --navy-surface: #152538;
-    --navy-border: #20344D;
-    --teal-accent: #17C9B0;
-    --teal-accessible: #0D9488;
-    --warm-white: #F4F5F2;
-    --warm-surface: #FFFFFF;
-    --warm-border: #E1E4DD;
-    --ink-dark: #0F172A;
-    --ink-muted: #475569;
-
-    /* Motion Tokens */
-    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  }
-}
-
-html {
-  scroll-behavior: smooth;
-  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
-}
-
-body {
-  background-color: var(--navy-canvas);
-  color: var(--warm-white);
-  -webkit-font-smoothing: antialiased;
-  overflow-x: clip;
-}
-
-h1,
-h2,
-h3,
-.font-display {
-  font-family: var(--font-manrope), system-ui, sans-serif;
-}
-
-.tabular-nums {
-  font-variant-numeric: tabular-nums;
-}
-
-/* ─── Restrained Midnight Navy Atmospheric Backdrop ─── */
-.bg-labos-navy {
-  background:
-    radial-gradient(ellipse 75% 45% at 50% -10%, rgba(23, 201, 176, 0.11) 0%, transparent 65%),
-    radial-gradient(ellipse 55% 40% at 85% 35%, rgba(23, 201, 176, 0.05) 0%, transparent 60%),
-    linear-gradient(180deg, #101D2D 0%, #0B1522 100%);
-}
-
-/* ─── Seamless Film Grain (Matte Editorial Depth) ─── */
-.film-grain-overlay {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
-}
-
-/* ─── Seamless Editorial Edge Masks (No Boxed Borders) ─── */
-.editorial-mask-blend {
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    black 18%,
-    black 88%,
-    transparent 100%
-  ),
-  linear-gradient(
-    to bottom,
-    transparent 0%,
-    black 12%,
-    black 82%,
-    transparent 100%
-  );
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    black 18%,
-    black 88%,
-    transparent 100%
-  ),
-  linear-gradient(
-    to bottom,
-    transparent 0%,
-    black 12%,
-    black 82%,
-    transparent 100%
-  );
-  mask-composite: intersect;
-}
-
-/* ─── Typography Gradients ─── */
-.text-gradient-crystal {
-  background: linear-gradient(180deg, #F4F5F2 0%, #A9B8CA 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.text-gradient-teal {
-  background: linear-gradient(135deg, #17C9B0 0%, #6FE7D6 60%, #F4F5F2 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* ─── Glass Header ─── */
-.glass-header-navy {
-  background: rgba(16, 29, 45, 0.84);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-}
-
-/* ─── Animations ─── */
-@keyframes tab-fade-in {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.animate-tab-fade {
-  animation: tab-fade-in 0.28s var(--ease-out-expo) forwards;
-}
-
-@keyframes spotlight {
-  0% {
-    opacity: 0;
-    transform: translate(-72%, -62%) scale(0.6);
-  }
-  100% {
-    opacity: 1;
-    transform: translate(-50%, -40%) scale(1);
-  }
-}
-
-.animate-spotlight {
-  animation: spotlight 1.8s ease 0.25s 1 forwards;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+  * {
+    border-color: var(--color-border);
   }
 
-  .animate-spotlight {
-    animation: none !important;
-    opacity: 1 !important;
+  body {
+    font-size: 1.0625rem;
+    line-height: 1.5;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :is(a, button, input, select, textarea, summary):focus-visible {
+    outline: 3px solid var(--color-ring);
+    outline-offset: 3px;
+  }
+
+  .bg-deep :is(a, button):focus-visible {
+    outline-color: var(--color-mint);
+  }
+
+  input[type="number"] {
+    appearance: textfield;
   }
 }
